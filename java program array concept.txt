@@ -1,0 +1,148 @@
+Dec 16:
+
+array: to find lucky number
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n =sc.nextInt();
+        int arr[] = new int[n];
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+        int l =sc.nextInt();
+        int sum=0;
+        for(int i=0;i<n;i++){
+            if(arr[i]%10==l)
+                sum=sum+arr[i];
+        }
+        System.out.println(sum);
+   }
+}
+
+array another method.
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n =sc.nextInt();
+        int arr[] = new int[n];
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+        int l =sc.nextInt();
+        int sum=0;
+        for(int i=0;i<n;i++){
+            int num=arr[i];
+            while(num>0){
+           if(num%10==l){
+                sum=sum+arr[i];
+                break;
+           } 
+            num = num/10;
+            }}
+        System.out.println(sum);
+   }}
+
+print min and max using array.
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int arr[] = new int[n];
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+        int max = arr[0];
+        int min = arr[0];
+        for (int i=0;i<n;i++) {
+            int num = arr[i];
+            if (max<num) {
+                max=num;
+            }
+              if (min>num) {
+                min=num;
+            }
+        }
+        System.out.println("max: " + max);
+        System.out.println("min: " + min);
+    }
+}
+
+second maximum:
+method 1:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int arr[] = new int[n];
+        for (int i = 0; i < n; i++) 
+            arr[i] = sc.nextInt();
+        int max=Integer.MIN_VALUE,mi=-1;
+        for (int i=0;i<n;i++) {
+            if (max < arr[i]) {
+                max = arr[i];
+                mi=i;
+            } }
+        max=Integer.MIN_VALUE;
+        for(int i=0;i<n;i++){
+            if(max<arr[i] && i!=mi)
+                max=arr[i];
+        }
+        System.out.println(max);
+      
+    }
+}
+
+method 2:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int arr[] = new int[n];
+        for (int i=0;i<n;i++) 
+            arr[i] = sc.nextInt();
+        int max=Integer.MIN_VALUE,smax=Integer.MIN_VALUE;
+        for (int i=0;i<n;i++) {
+            if (max < arr[i]) {
+                smax=max;
+                max = arr[i];
+            } 
+            else if(smax<arr[i] && max>arr[i])
+         smax=arr[i];
+        }
+        System.out.println(smax);
+      
+    }
+}
+
+To find the 4th maximum:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int arr[] = new int[n];
+        for (int i=0;i<n;i++) 
+            arr[i] = sc.nextInt();
+        int k=sc.nextInt();
+        int b[]=new int[n];
+        int max=0,mi=0;
+        for(int i=0;i<k;i++){
+            max=Integer.MIN_VALUE;
+            mi=-1;
+            for(int j=0;j<n;j++){
+                if(b[j]==0 && max<arr[j]){
+                    max=arr[j];
+                    mi=j;
+                }
+            }
+            b[mi]=1;
+        }
+        System.out.println(max);
+    }
+}
+
+
+
