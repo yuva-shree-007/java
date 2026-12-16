@@ -1,0 +1,801 @@
+Program
+
+if condition :
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n = sc.nextInt();
+        if(n%5==0)
+            System.out.println("Hello");
+       if(n%3==0)
+           System.out.println("Hi");
+        
+    }
+}
+
+Odd or even
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n = sc.nextInt();
+        if((n/2)*2==n){
+            System.out.println("even");
+        }
+                else{
+            System.out.println("odd");
+                }
+         }
+}
+
+Nested if
+
+import java.util.\*;
+class Main {
+   public static void main(String\[] args) {
+       Scanner sc=new Scanner(System.in);
+       int a = sc.nextInt();
+       int b = sc.nextInt();
+       if(b!=0 \&\& a%b==0){
+           System.out.println("divisible");
+           int q=/b;
+          System.out.println("Quotient":q);
+        if(q%2==0)
+            System.out.println("even");
+           else
+           System.out.println("odd");
+      }
+          else{
+               System.out.println("not divisible");
+          }            }   }
+}
+
+
+
+else if
+import java.util.\*;
+class Main {
+   public static void main(String\[] args) {
+   Scanner sc=new Scanner(System.in);
+     int a = sc.nextInt();
+       int dis=0;
+         if(a>=10000)
+          dis=a\*30/100;
+         else if(a<=9999 \&\& a>=5000)
+           dis=a\*20/100;
+       else if(a<=4999 \&\& a>=1000)
+        dis=a\*10/100;
+       System.out.println("Discount:"+dis);
+ System.out.println("Total amount:"+(a-dis));
+   }}
+
+do while
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        int i=0;
+        while(i<8){
+            do{
+                i++;
+                if(i==3)
+                    break;
+                System.out.println(i);
+            }while(i<5);
+        }
+    }
+}
+
+problem statement program 
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+    int n = sc.nextInt();
+        int d=1,cp=n;
+        int sq =n*n;
+            while(n>0){
+                d=d*10;
+                n=n/10;
+            }
+        int l=sq%d;
+        int r= sq%d;
+        if((l+r)==cp)
+            System.out.println("Verified");
+        else
+        System.out.println("Not verified");
+        
+        
+    }
+}
+
+Dr. Vikram and his research assistants, Elena and Joshua, are developing an experimental machine that transforms numerical energy codes. Whenever a number is supplied to the machine, it separates the individual digits, calculates the square of each digit, and combines the results by adding them together. The newly generated value is then supplied back into the machine, and the same transformation continues repeatedly.
+
+During their experiments, Elena discovers that certain energy codes eventually produce the value 1, while others repeatedly generate the same sequence of values without ever reaching 1. The research team considers a machine stable only when its energy code eventually reaches 1. Joshua is assigned to develop a program that determines whether a given energy code leads to a stable condition or becomes trapped in an endless cycle.
+
+Help Joshua develop a Java program that displays Stable if the transformation eventually reaches 1; otherwise, display Unstable.
+
+answer:
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+   int n=sc.nextInt();
+        while(n>9){
+            int sum=0;
+            while(n>0){
+                sum=sum+(n%10)*(n%10);
+                n=n/10;
+            }
+            n=sum;
+        }
+        if(n==1 || n==7)
+            System.out.println("Stable");
+        else
+            System.out.println("Not stable");
+    }}
+
+date 10 dec
+
+During a charity auction, three organizers, Varun, Olivia, and Michael, introduce an unusual competition involving numbered auction tickets. Every ticket contains a positive integer, and the value of a ticket is determined by adding all its individual digits.
+
+The organizers receive two numbers representing the starting and ending ticket numbers. They must examine every ticket within this range and identify the ticket having the highest digit total.
+
+If multiple tickets have the same highest total, the ticket with the smallest identification number must be selected as the winner.
+
+Given the starting and ending ticket numbers, help the organizers identify the winning ticket and its digit total.
+
+Sample Input 1:
+
+10 30
+
+Sample Output 1:
+
+Winning Ticket: 29
+
+Digit Total: 11
+
+ answer:import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int start = sc.nextInt();
+        int end = sc.nextInt();
+        int max=0,win=0;
+        for(int i=start;i<end;i++){
+            int sum=0,num=i;
+            while(num>0){
+                sum=sum+(num%10);
+                num=num/10;
+                    }
+            if(max<sum){
+                max=sum;
+                win=i;
+            }
+        }
+        System.out.println("max:"+max);
+            System.out.println(win);
+    }
+}
+
+A college library provides numerical lockers to students for storing their personal belongings. A student named Abhishek forgets his locker combination but remembers that it was generated from another number written in his notebook.
+
+The librarian, Mrs. Margaret, explains that the locker combination was created by identifying the largest and smallest digits in the original number and calculating their difference.
+
+Abhishek wants to develop a small Java application that examines the original number, identifies its largest and smallest digits, and calculates the locker combination.
+
+Help Abhishek recover the required combination.
+
+Sample Input 1:
+
+58392
+
+Sample Output 1:
+
+Largest Digit: 9
+
+Smallest Digit: 2
+
+Combination: 7
+
+answer:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt();
+        int min=9;
+        int max=0; diff=0;
+        while(a>0){
+            int num=0;
+            num=a%10;
+         }
+        if(a>max){
+            max=num;
+        }
+        if(num<min){
+            min=num;
+            a=a/10;
+        }
+        System.out.println("largest:"+max);
+        System.out.println("Smallest:"+min);
+        System.out.println("Combination:"+max-min);
+        
+        
+        
+    }
+}
+
+Alexander, a landscape architect, is appointed to reconstruct a circular garden surrounding an ancient palace. The garden contains a circular fountain at its center, surrounded by a walking pathway of uniform width. The remaining portion of the garden is reserved for planting grass.
+
+The palace manager, Isabella, decides to purchase decorative tiles for the walking pathway and grass for the remaining garden. The cost of installing tiles and planting grass varies according to the area occupied by each section.
+
+Given the radius of the entire garden, the radius of the fountain, the width of the walking pathway, and the installation cost per square metre for both materials, help Alexander prepare a detailed expenditure report.
+
+R – Garden radius, r – Fountain radius, w – Pathway width
+
+Input Format
+
+Five numbers representing:
+
+GardenRadius FountainRadius PathWidth TileCost GrassCost
+
+answer:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int gr = sc.nextInt();
+        int fr  = sc.nextInt();
+        int  pw = sc.nextInt();
+        int tc =sc.nextInt();
+        int gc = sc.nextInt();
+        double ga =Math.PI*gr*gr;
+        double fa=Math.PI*fr*fr;
+        double pa = Math.PI*(fr+pw)*(fr+pw)-fa;
+        double gra=ga-(pa+fa);
+        double total=(pa*tc)+(gra+gc);
+        System.out.printf("Pathway Area:%.2f\n",pa);
+        System.out.printf("Grass Area:%.2f\n",gra);
+        System.out.printf("Total Cost:%.2f\n",total);
+            }
+}
+
+pattern:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        for(int i=1;i<=6;i++){
+            for(int j=1;j<=i;j++)
+                System.out.print("*");
+            System.out.println();
+        }
+    }
+}
+output:
+*
+**
+***
+****
+*****
+******
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        int row=6;
+        for(int i=1;i<=row;i++){
+            for(int j=1;j<=i;j++)
+                if(j==1 || i==row || i==j)
+                System.out.print("*");
+            else
+                    System.out.print(" ");
+            System.out.println();
+        }
+    }
+}
+output:
+*
+**
+* *
+*  *
+*   *
+******
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int row= sc.nextInt();
+        for(int i=0;i<row;i++){
+            for(int j=row-i;j>=0;j--)
+                System.out.print(" ");
+            for(int j=0;j<=i;j++)
+                if(j==0 || i==row-1|| i==j)
+                System.out.print("*");
+            else
+                    System.out.print(" ");
+            System.out.println();
+        }
+    }
+}
+output:
+       *
+      **
+     * *
+    *  *
+   *   *
+  ******
+dec 14:
+
+import java.util.*;
+class Main{
+public static void main(String[]args){
+int row;
+for(int i=1;i<=row;i++){
+for(int j=1;j<=row;j++){
+int top=i;
+int left=j;
+int bot=row-i+1;
+int right==row-j+1;
+int min=Math.min(Math.min(top,bot),Math.min(left,right));
+System.out.print(min);
+}
+System.out.println();
+}
+}}
+output:
+111111
+122221
+123321
+123321
+122221
+111111
+
+import java.util.*;
+class Main{
+public static void main(String[]args){
+    Scanner sc = new Scanner(System.in);
+    int row = sc.nextInt();
+for(int i=0;i<row;i++){
+for(int j=0;j<row;j++){
+    int k=Math.min(Math.min(i,j),Math.min(row-i-1,row-j-1));
+    int m=row-2*k;
+    int start = row*row-m*m+1;
+    if(i==k)
+    System.out.print((start+j-k)+"");
+    else if(j==row-k-1)
+    System.out.print((start+m-1+i-k)+"");
+    else if(i==row-k-1)
+    System.out.print((start+3*(m-1)-j+k)+"");
+    else
+    System.out.print((start+4*(m-1)-i+k)+"");
+}
+    System.out.println(); 
+output:
+6
+1  2  3  4  5  6
+20 21 22 23 24 7
+19 32 33 34 25 8
+18 31 36 35 26 9
+17 30 29 28 27 10
+16 15 14 13 12 11
+
+reverse a number:
+import java.util.*;
+class Main{
+public static void main(String[]args){
+    Scanner sc = new Scanner(System.in);
+    int n = 203;
+    int rev=0;
+    while(n>0){
+       int d=n%10;
+        rev=rev*10+d;
+        n=n/10;
+    }
+    System.out.println(rev);
+    }}
+
+prime number:
+import java.util.*;
+class Main{
+public static void main(String[]args){
+    Scanner sc = new Scanner(System.in);
+    int num=sc.nextInt();
+    int count=0;
+    for(int i=2;i<=Math.sqrt(num);i++){
+       if(num%i==0)
+       count++;
+    }
+    if(count==0)
+        System.out.println("prime number");
+    
+        else
+        System.out.println("Not a prime number");
+    
+    
+    } } 
+
+Adam number:
+import java.util.*;
+class Main{
+public static int reverse(int n){
+    int rev = 0;
+    while(n!=0){
+        rev=rev*10+(n%10);
+        n=n/10;
+    }
+    return rev;
+    } 
+    public static void main(String[]args){
+        Scanner sc = new Scanner(System.in);
+        int num= sc.nextInt();
+        int sq=num*num;
+        int r= reverse(num);
+        int sqr=r*r;
+        int r1=reverse(sqr);
+        if(r1==sq)
+        System.out.println("Adam number");
+        else
+        System.out.println("Not a adam number");
+    }
+} 
+
+dec 15:
+
+types of function example program:
+
+import java.util.*;
+class Sample
+{
+static int reverse(int n)
+{
+int rev=0;
+while(n!=0)
+{
+rev=rev*10+(n%10);
+n=n/10;
+}
+return rev;
+}
+static void check_adam(int n)
+{
+int sq=n*n;
+int r=reverse(n);
+int sqr=r*r;
+int r1=reverse(sqr);
+if(r1==sq)
+System.out.println("Adam number");
+else
+System.out.println("not Adam");
+}
+static void prime()
+{
+Scanner sc=new Scanner(System.in);
+int p=sc.nextInt();
+int c=0;
+for(int i=2;i<=Math.sqrt(p);i++)
+{
+if(p%i==0)
+{
+c++;
+break;
+}
+}
+if(c==0)
+System.out.println("Prime");
+else
+System.out.println("Not Prime");
+}
+static String check_happy()
+{
+Scanner sc=new Scanner(System.in);
+int h=sc.nextInt();
+while(h>9)
+{
+int sum=0;
+while(h>0)
+{
+sum=sum+(h%10)*(h%10);
+h=h/10;
+}
+h=sum;
+}
+if(h==1 || h==7)
+return "Happy number";
+else
+return "Not Happy";
+}
+
+public static void main(String arg[])
+{
+Scanner sc=new Scanner(System.in);
+    int ch=0;
+    do{
+System.out.println("1.Adam's Number");
+System.out.println("2.Reverse Number");
+System.out.println("3.Prime number");
+System.out.println("4.Happy number");
+        System.out.println("5.Exit");
+ch=sc.nextInt();
+switch(ch)
+{
+case 1:
+int num=sc.nextInt();
+check_adam(num);
+break;
+case 2:
+int rnum=sc.nextInt();
+System.out.println(reverse(rnum));
+break;
+case 3:
+prime();
+break;
+case 4:
+System.out.println(check_happy());
+break;
+default:
+System.out.println("Enter correct choice");
+}
+    }while(ch!=5);
+}
+}
+
+valid or invalid :
+Problem Statement
+
+During a treasure hunt competition, Vikram discovers a digital locker that accepts only special numerical passwords. According to the instructions displayed on the locker, a password is considered valid when the sum of its individual digits is equal to the product of its individual digits.
+Vikram has collected several possible passwords but does not want to verify each password manually. He decides to develop a reusable verification module that determines whether a given password satisfies the locker’s security condition.
+
+Write a Java program to help Vikram identify valid passwords.
+
+Input Format
+
+A single positive integer N representing the password.
+
+Output Format
+
+Print "Accepted" if the password is valid. Otherwise, print "Rejected".
+
+Sample Input 1
+
+123
+
+answer:
+class Main{
+   
+    static void pwd(int n){
+       
+        int sum=0,prd=1;
+        while(n>0){
+            int digit=n%10;
+            sum=sum+digit;
+            n=n/10;
+            prd=prd*digit;
+        }
+        if(sum==prd)
+            System.out.println("accepted");
+        else
+            System.out.println("rejected");
+       
+    }
+     public static void main(String arg[]){
+          Scanner sc=new Scanner(System.in);
+         int n=sc.nextInt();
+         pwd(n);
+}
+}
+
+
+Recursion:
+factorial:
+
+import java.util.*;
+class Fact{
+    static int fact(int n){
+        if(n==0)
+            return 1;
+        return n*fact(n-1);
+    }
+    public static void main(String[]agrs){
+        Scanner sc = new Scanner(System.in);
+        int num = sc.nextInt();
+        System.out.println(fact(num));
+    }
+}
+
+important:
+fact(5)=5*fact(n-1=4)
+fact(4)=4*fact(3)
+fact(3)=3*fact(2)
+fact(2)=2*fact(1)
+fact(1)=1*fact(0)0 value->1 sooo
+fact(1)=1*1=1
+
+same another method:
+factorial:
+
+import java.util.*;
+class Fact{
+    static int fact(int c,int n){
+        if(n==0){
+            System.out.println(c);
+            return 1;
+        }
+        System.out.println(n);
+        return n*fact(c+1,n-1);
+    }
+    public static void main(String[]agrs){
+        Scanner sc = new Scanner(System.in);
+        int num = sc.nextInt();
+        int count=0;
+        System.out.println(fact(count,num));
+    }
+}
+
+recursion:
+   valid and invalid:
+import java.util.*;
+class Sample{
+    static void process(int n,int sum,int prod){
+        if(n==0){
+            if(sum==prod)
+                System.out.println("Valid");
+            else
+                System.out.println("Invalid");
+            return;
+        }
+        sum=sum+(n%10);
+        prod=prod*(n%10);
+        n=n/10;
+        process(sum,prod,n);
+        return;
+    }
+    public static void main(String[]args){
+        Scanner sc = new Scanner(System.in);
+        int num=sc.nextInt();
+        int sum=0;
+        int prod=1;
+        process(num,sum,prod);
+    }
+}
+
+reverse using recursion:
+import java.util.*;
+class Rev{
+   static int rev=0;
+        static void reverse(int n){
+            if(n==0){
+                System.out.println(rev);
+                return;
+            }
+                rev=rev*10+(n%10);
+                n=n/10;
+                reverse(n);
+                return ;
+        }
+    public static void main(String[]args){
+        Scanner sc =new Scanner(System.in);
+        int num = sc.nextInt();
+      //  int rev=0;
+        reverse(num);
+    }
+}
+
+fibonaacci using recursion:
+
+import java.util.*;
+class Fib{
+   static int rev =0;
+        static int fibb(int n){
+            if(n==0)
+               // System.out.println(rev);
+                return 0;
+                if(n==1)
+                    return 1;
+                return fibb(n-1)+fibb(n-2);
+        }
+    public static void main(String[]args){
+        Scanner sc =new Scanner(System.in);
+        int n = sc.nextInt();
+        for(int i=0;i<n;i++)
+            System.out.println(fibb(i));
+    }
+}
+important:
+fib(6)
+return fib(5)+fib(4)
+fib(5)                          fibb(4)
+return fibb(4)+fibb(3)          fibb(3)
+return fibb(3)+fibb(2)          fibb(2)             return fibb(2)+fibb(1)
+return fibb(2)+fibb(1)          fibb(1)             return fibb(1)+fibb(0)
+return fib(1)+fib(0)
+where the same recursive call executes again and again so that time and space complexity is getting high.
+-> To reduce that we are implementing memorization concept in recursion that means the result of the recursion called stores in array
+in future the same recursion called occurs the value is taken from array.
+-> the same fibonaacci series using memorization concept.
+
+homework program:
+
+Program to find the given number is armstrong number or not:
+answer:
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int temp = n;
+        int sum = 0;
+
+        while (n > 0) {
+            int digit = n % 10;
+            sum = sum + (digit * digit * digit);
+            n = n / 10;
+        }
+
+        if (sum == temp)
+            System.out.println("Armstrong Number");
+        else
+            System.out.println("Not Armstrong Number");
+    }
+}
+
+Program to find the palindrome number using recursion:
+answer:
+import java.util.*;
+
+class Main {
+    static int reverse(int n, int rev) {
+        if (n == 0)
+            return rev;
+
+        return reverse(n / 10, rev * 10 + n % 10);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int result = reverse(n, 0);
+
+        if (n == result)
+            System.out.println("Palindrome Number");
+        else
+            System.out.println("Not Palindrome Number");
+    }
+}
+
+Problem Statement
+
+During an archaeological expedition, Rithika discovers an ancient temple containing a staircase with a unique arrangement of lamps. The first step contains one lamp, the second step contains two lamps, and every subsequent step contains one additional lamp compared to the previous step.
+
+The archaeological department wants to restore the entire staircase and needs to determine the total number of lamps required. Rithika decides to calculate the requirement by combining the lamps on the current step with the total number of lamps on all previous steps.
+
+Write a Java program to determine the total number of lamps using recursion.
+
+Input Format
+
+A single integer N representing the number of steps.
+
+answer:
+import java.util.*;
+
+class Main {
+    static int countLamps(int n) {
+        if (n == 1)
+            return 1;
+
+        return n + countLamps(n - 1);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        System.out.println(countLamps(n));
+    }
+}
