@@ -1,0 +1,105 @@
+dec 17:
+  rain water trapping:
+
+import java.util.*;
+public class Main{
+    public static void main(String[]args){
+        Scanner sc =new Scanner(System.in);
+        int n = sc.nextInt();
+        int arr[] = new int[n];
+         for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+         int result=0;
+        for(int i=1;i<n-1;i++){
+       int lmax=0,rmax=0,min=0;
+        for(int j=i-1;j>=0;j--){
+            if(lmax<arr[j])
+                    lmax=arr[j];
+                }
+            for(int j=i+1;j<n;j++){
+              if(rmax<arr[j])
+                    rmax=arr[j];
+                }
+            min = Math.min(lmax,rmax);
+            int t = min-arr[i];
+            if(t>0){
+                result = result+t;
+            }}
+        System.out.println(result);
+    }
+}
+
+dynamic program:
+import java.util.*;
+public class Main{
+    public static void main(String[]args){
+        Scanner sc =new Scanner(System.in);
+        int n = sc.nextInt();
+        int arr[] = new int[n];
+         for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+         int result=0;
+        int left[]=new int[n];
+        int right[]=new int[n];
+        left[0]=arr[0];
+        for(int i=1;i<n;i++)
+            left[i]=Math.min(left[i-1],arr[i]);
+        right[n-1]=arr[n-1];
+        for(int i=n-2;i>=0;i--)
+            right[i]=Math.max(right[i-1],arr[i]);
+        for(int i=0;i<n;i++)
+            result=result+(Math.min(arr[i]-left[i],right[i]));
+        System.out.println(result);
+    }
+}
+
+two pointer:
+import java.util.*;
+public class Main{
+    public static void main(String[]args){
+        Scanner sc =new Scanner(System.in);
+        int n = sc.nextInt();
+        int arr[] = new int[n];
+         for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+         int result=0;
+        int left=0,right=n-1,max=0;
+        while(left<right){
+            if(arr[left]<arr[right]){
+                max=Math.max(max,arr[left]);
+                result =result+(max-arr[left]);
+                left++;
+            }
+            else{
+                max=Math.max(max,arr[right]);
+                result =result+(max-arr[right]);
+                right--;
+            }
+        }
+        System.out.println(result);
+    }
+}
+
+give 0 at the end:
+import java.util.*;
+public class Main{
+    public static void main(String[]args){
+        Scanner sc =new Scanner(System.in);
+        int n = sc.nextInt();
+        int arr[] = new int[n];
+         for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+         int i=0;
+         int j=0;
+        while(j<n){
+            if(arr[j]!=0){
+                int temp=arr[i];
+                arr[i]=arr[j];
+                arr[j]=temp;
+                i++;
+                    }
+            j++;
+        }
+        System.out.println(Arrays.toString(arr));
+    }
+}
