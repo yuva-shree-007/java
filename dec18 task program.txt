@@ -1,0 +1,127 @@
+Meteorologists Robert, Nandhini, and Stephen collect daily temperature readings from a remote research station.
+
+During their investigation, they decide to calculate how long each researcher must wait before experiencing a temperature strictly higher than the temperature recorded on a particular day.
+
+The waiting period is measured in days. If no warmer day occurs during the remaining observation period, the waiting period for that day must be recorded as zero.
+
+Given the temperature records in chronological order, generate the waiting period report for every recorded day.
+
+Input Format
+
+The first line contains an integer N representing the number of recorded days.
+
+The second line contains N temperature readings.
+
+Output Format
+
+Print N integers representing the waiting period for the next strictly warmer day.
+answer:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int arr[] = new int[n];
+        int ans[] = new int[n];
+         for(int i=0;i<n;i++)
+            arr[i] = sc.nextInt();
+         for(int i=0;i<n;i++) {
+            ans[i] = 0;
+            for(int j=i+1;j<n;j++) {
+                if(arr[j]>arr[i]) {
+                    ans[i] = j-i;
+                    break;
+                }
+            }
+        }
+         for(int i=0;i<n;i++)
+            System.out.print(ans[i]+" ");
+    }
+}
+
+An environmental organization led by Sophia plans to establish a temporary water storage facility between two vertical supporting walls. Several possible walls are already constructed along a straight horizontal surface.
+
+Each wall has a recorded height, and the distance between two neighboring walls is exactly one metre. The organization must select exactly two walls to form the boundaries of the storage facility.
+
+The maximum water level is limited by the shorter selected wall, while the horizontal distance between the selected walls determines the width of the storage region. Intermediate walls are ignored when calculating the ideal storage capacity.
+
+Given the heights of all available walls, determine the maximum cross-sectional area that can be enclosed.
+
+Maximum enclosed area: 49 square units
+
+Input Format
+
+The first line contains an integer N representing the number of walls.
+
+The second line contains N wall heights.
+answer:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int arr[] = new int[n];
+        for(int i=0;i<n;i++)
+            arr[i] = sc.nextInt();
+        int i=0,j=n-1;
+        long max=0;
+        while(i<j) {
+            long area = (long)Math.min(arr[i],arr[j])*(j-i);
+            max = Math.max(max,area);
+            if(arr[i]<arr[j])
+                i++;
+            else
+                j--;
+        }
+       System.out.println(max);
+    }
+}
+
+An environmental organization led by Sophia plans to establish a temporary water storage facility between two vertical supporting walls. Several possible walls are already constructed along a straight horizontal surface.
+
+Each wall has a recorded height, and the distance between two neighboring walls is exactly one metre. The organization must select exactly two walls to form the boundaries of the storage facility.
+
+The maximum water level is limited by the shorter selected wall, while the horizontal distance between the selected walls determines the width of the storage region. Intermediate walls are ignored when calculating the ideal storage capacity.
+
+Given the heights of all available walls, determine the maximum cross-sectional area that can be enclosed.
+
+Maximum enclosed area: 49 square units
+answer:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int d = sc.nextInt();
+        int arr[] = new int[n];
+
+        long low=0,high=0;
+
+        for(int i=0;i<n;i++) {
+            arr[i] = sc.nextInt();
+            low = Math.max(low,arr[i]);
+            high += arr[i];
+        }
+
+        while(low<high) {
+            long mid = (low+high)/2;
+            long sum=0;
+            int days=1;
+
+            for(int i=0;i<n;i++) {
+                if(sum+arr[i]>mid) {
+                    days++;
+                    sum=0;
+                }
+                sum+=arr[i];
+            }
+
+            if(days<=d)
+                high=mid;
+            else
+                low=mid+1;
+        }
+
+        System.out.println(low);
+    }
+}
