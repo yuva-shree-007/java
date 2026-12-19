@@ -1,0 +1,174 @@
+
+Problem Statement
+
+A railway logistics corporation managed by Jonathan transports cargo containers of different weights using a specially designed cargo train.
+
+The containers arrive at the loading station in a predetermined sequence, and their order cannot be changed. Each day, the train transports a consecutive group of containers whose combined weight does not exceed its carrying capacity.
+
+A container cannot be divided into smaller portions, and every container must be transported within D days.
+
+The production manager, Madhumitha, wants to hire a train with the smallest possible carrying capacity because hiring costs increase with capacity.
+
+Given the container weights and the maximum permitted delivery duration, determine the minimum train capacity required to complete the transportation.
+
+Input Format
+
+The first line contains two integers N and D representing the number of containers and the maximum permitted delivery duration.
+
+The second line contains N container weights.
+
+Output Format
+
+Print the minimum carrying capacity required to transport all containers within D days.
+
+answer:
+import java.util.*;
+class Main{
+public static void main(String[]args){
+	Scanner sc =new Scanner(System.in);
+	int n=sc.nextInt();
+	int D = sc.nextInt();
+	int arr[] = new int[n];
+	int minc=0;
+	for(int i=0;i<n;i++){
+		arr[i] = sc.nextInt();
+	minc=Math.max(minc,arr[i]);
+	}
+	while(true){
+	int load=0,days=1;
+	for(int c:arr){
+		if(load+c>minc){
+			days++;
+			load=0;
+		}
+		load=load+c;
+	}
+	if(days<=D)
+		break;
+		else{
+			minc++;
+			continue;
+		}
+	}
+	System.out.println(minc);
+  }
+}
+
+You are given an integer array height of length n. There are n vertical lines drawn such that the two endpoints of the ith line are (i, 0) and (i, height[i]).
+
+Find two lines that together with the x-axis form a container, such that the container contains the most water.
+
+Return the maximum amount of water a container can store.
+
+Notice that you may not slant the container.
+
+answer:
+import java.util.*;
+class Solution {
+    public int maxArea(int[] height) {
+        Scanner sc = new Scanner(System.in);
+        int n = height.length;
+        int left=0,right=n-1,max=0;
+        while(left<right){
+            int hei =Math.min(height[left],height[right]);
+            int wid= right-left;
+            int area = (hei*wid);
+            max = Math.max(max,area);
+            if(height[left]<height[right])
+            left++;
+            else
+            right--;
+        }
+        return max;
+    }
+}
+
+String:
+palindrome:
+import java.util.*;
+class Main{
+	public static void main(String[]args){
+		Scanner sc = new Scanner(System.in);
+		String s1 = sc.nextLine();
+		String srev = "";
+		for(int i=0;i<s1.length();i++)
+			srev = s1.charAt(i)+srev;
+		int flag=0;
+		for(int i=0;i<s1.length();i++){
+			if(s1.charAt(i)!=srev.charAt(i)){
+				flag=1;
+				break;
+			}
+		}
+		if(flag==0)
+			System.out.println("Palindrome");
+		else
+			System.out.println("Not Palindrome");
+	}
+}
+
+palindrome another method:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s1 = sc.nextLine();
+        int upper=0,lower=0,digit=0,special=0,space=0;
+        for (int i = 0; i < s1.length(); i++) {
+            char ch = s1.charAt(i);
+            if (ch>='A' && ch<='Z')
+                upper++;
+            else if (ch>='a' && ch<='z')
+                lower++;
+            else if (ch>='0' && ch<='9')
+                digit++;
+            else if (ch == ' ')
+                space++;
+            else
+                special++;
+        }
+        System.out.println(upper + " " + lower + " " + digit + " " + special + " " + space);
+    }
+}
+output:
+YUVA SHREE
+9 0 0 0 1
+
+Problem Statement
+
+A manufacturing company managed by Richard assigns a textual identification code to every product. During a quality inspection, the company introduces a special identification system that selects the first character appearing exactly once in a product's code.
+
+The quality control officer, Harini, notices that some codes contain repeated characters throughout their entire length, making it impossible to identify a suitable character.
+
+Given a product identification code, determine the first character eligible for the special identification system and its original position.
+
+Input Format
+
+A single string S containing lowercase English letters.
+
+Output Format
+
+Print the first non-repeating character and its zero-based index, separated by a space.
+
+If no such character exists, print -1.
+answer:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s1 = sc.nextLine();
+        int freq[]=new int[256];
+        for (int i = 0; i < s1.length(); i++) {
+            char ch =s1.charAt(i);
+            freq[ch]++;
+        }  
+        for (int i = 0; i < s1.length(); i++) {
+            char ch =s1.charAt(i);
+            if(freq[ch]==1){
+                System.out.println(ch+""+i);
+                System.exit(0);
+            }
+        } 
+        System.out.println("-1");
+    }
+}
