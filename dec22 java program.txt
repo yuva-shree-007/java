@@ -1,0 +1,303 @@
+oops concept program:
+
+import java.util.*;
+class Main {
+    public void show(){
+        if(n%5==0)
+            System.out.println("Hello");
+        if(n%3==0)
+            System.out.println("Hi");
+    }
+    public static void main(String[] args) {
+       Scanner sc =new Scanner(System.in);
+        int n =sc.nextInt();
+        Main m = new Main();
+        m.show();
+    }
+}
+
+An electricity distribution company managed by Mr. Anderson plans to replace its manual billing process with a computerized system. Every household registered with the company has a unique consumer identification number, a consumer name and a record of electricity consumption.
+
+The billing officer, Dharshini, introduces a progressive charging system in which the first 100 units are charged at ₹2 per unit, the next 100 units at ₹3 per unit and any remaining units at ₹5 per unit.
+
+Additionally, every household must pay a fixed maintenance charge of ₹50, irrespective of its electricity consumption.
+
+The company wants to maintain each household's information as an independent entity so that electricity bills can be calculated and displayed without affecting other consumers' records.
+
+Write a Java program using classes, objects and methods to generate the electricity bill.
+
+Class and Method Requirements
+Define a class named ElectricityBill containing:
+
+Instance variables:
+
+int consumerId
+
+String consumerName
+
+int unitsConsumed
+
+Methods:
+
+void setDetails(int id, String name, int units) – Initializes consumer details.
+
+double calculateBill() – Calculates the electricity bill using progressive charges.
+
+void displayBill() – Displays the consumer details and final bill amount.
+
+Create an object of the class inside the main() method and invoke the appropriate methods.
+
+Input Format
+The first line contains an integer representing the consumer ID.
+
+The second line contains the consumer name.
+
+The third line contains the number of electricity units consumed.
+
+Output Format
+The first line contains the consumer ID and consumer name, separated by a space.
+
+The second line contains the total bill amount rounded to two decimal places.
+
+Sample Input 1:
+
+101
+Arun
+80
+
+import java.util.*;
+class Sample
+{
+int no,u;
+String n;
+public void setDetails(int no1,String n1,int u1)
+{
+no=no1;
+n=n1;
+u=u1;
+}
+public double calculateBill()
+{
+double tot=0;
+if(u>200)
+{
+u=u-200;
+tot=tot+(u*5)+550;
+}
+else if(u<=200 && u>=101)
+{
+u=u-100;
+tot=tot+(u*3)+250;
+}
+else
+{
+tot=tot+(u*2)+50;
+}
+return tot;
+}
+public void displayBill()
+{
+System.out.println(no+" "+n);
+System.out.printf("%.2f",calculateBill());
+}
+public static void main(String arg[])
+{
+Scanner sc=new Scanner(System.in);
+int num=sc.nextInt();
+String name=sc.next();
+int unit=sc.nextInt();
+Sample s1=new Sample();
+s1.setDetails(num,name,unit);
+s1.displayBill();
+    System.out.println(s1.n);
+}}
+
+constructor java program:
+
+import java.util.*;
+class Sample
+{
+int no,u;
+String n;
+public Sample(int no1,String n1,int u1)
+{
+no=no1;
+n=n1;
+u=u1;
+}
+public double calculateBill()
+{
+double tot=0;
+if(u>200)
+{
+u=u-200;
+tot=tot+(u*5)+550;
+}
+else if(u<=200 && u>=101)
+{
+u=u-100;
+tot=tot+(u*3)+250;
+}
+else
+{
+tot=tot+(u*2)+50;
+}
+return tot;
+}
+public void displayBill()
+{
+System.out.println(no+" "+n);
+System.out.printf("%.2f",calculateBill());
+}
+public static void main(String arg[])
+{
+Scanner sc=new Scanner(System.in);
+int num=sc.nextInt();
+String name=sc.next();
+int unit=sc.nextInt();
+Sample s1=new Sample(num,name,unit);
+
+s1.displayBill();
+}}
+
+static keyword:
+
+import java.util.*;
+class Sample
+{
+int no,u;
+String n;
+public Sample(int no1,String n1,int u1)
+{
+no=no1;
+n=n1;
+u=u1;
+}
+public double calculateBill()
+{
+double tot=0;
+if(u>200)
+{
+u=u-200;
+tot=tot+(u*5)+550;
+}
+else if(u<=200 && u>=101)
+{
+u=u-100;
+tot=tot+(u*3)+250;
+}
+else{
+tot=tot+(u*2)+50;
+}
+return tot;
+}
+public static void main(String arg[]){
+Sample1.displayBill();
+}}
+class Sample1{
+        public static void displayBill()
+{
+    Scanner sc=new Scanner(System.in);
+int num=sc.nextInt();
+String name=sc.next();
+int unit=sc.nextInt();
+Sample s1=new Sample(num,name,unit);
+System.out.println(s1.no+" "+s1.n);
+System.out.printf("%.2f",s1.calculateBill());
+}
+    }
+
+A manufacturing company managed by Dr. Fernandez produces customized metal plates in different geometric shapes. Depending on customer requirements, the company manufactures square, rectangular and circular plates.
+
+The production engineer, Nandhini, discovers that maintaining separate cost calculation systems for every shape makes the manufacturing software difficult to manage.
+
+The company decides to introduce a unified calculation mechanism that accepts different measurements depending on the requested shape.
+
+The manufacturing cost of a plate depends on its surface area and the material selected by the customer.
+
+Steel costs ₹5 per square unit, aluminium costs ₹8 per square unit and copper costs ₹12 per square unit.
+
+The company wants all manufacturing cost calculations to be performed using methods having the same name but accepting different combinations of parameters.
+
+Given the shape, dimensions and material of each requested plate, write a Java program to calculate its manufacturing cost.
+
+Class and Method Requirements
+Define a class named ManufacturingEstimator.
+
+Overloaded methods:
+
+double calculateCost(int side, int material) – Calculates the manufacturing cost of a square plate.
+
+double calculateCost(int length, int breadth, int material) – Calculates the manufacturing cost of a rectangular plate.
+
+double calculateCost(double radius, int material) – Calculates the manufacturing cost of a circular plate.
+
+Additional method:
+
+- double getMaterialRate(int material) – Returns the manufacturing rate for the selected material.
+
+answer:
+import java.util.*;
+class Sample
+{
+static double getMaterialRate(int m)
+{
+if(m==1)
+return 5;
+if(m==2)
+return 8;
+return 12;
+}
+double calculateCost(int side, int m)
+{
+return side*side*getMaterialRate(m);
+}
+double calculateCost(int len,int br, int m)
+{
+return len*br*getMaterialRate(m);
+}
+double calculateCost(double r, int m)
+{
+return Math.PI*r*r*getMaterialRate(m);
+}
+public static void main(String arg[])
+{
+Scanner sc=new Scanner(System.in);
+int n=sc.nextInt();
+    double sqc=0,rc=0,cc=0,tot=0;
+    Sample obj=new Sample();
+for(int i=0;i<n;i++)
+{
+int ch=sc.nextInt();
+switch(ch){
+case 1:
+int s=sc.nextInt();
+int m1=sc.nextInt();
+sqc=obj.calculateCost(s,m1);
+        tot+=sqc;
+break;
+case 2:
+int l=sc.nextInt();
+int br=sc.nextInt();
+int m2=sc.nextInt();
+rc=obj.calculateCost(l,br,m2);
+        tot+=rc;
+break;
+case 3:
+double r=sc.nextDouble();
+int m3=sc.nextInt();
+        cc=obj.calculateCost(r,m3);
+        tot+=cc;
+break;
+}
+}
+    if(sqc!=0)
+        System.out.println(sqc);
+    if(rc!=0)
+        System.out.println(rc);
+    if(cc!=0)
+        System.out.printf("%.2f\n",cc);
+
+System.out.printf("%.2f\n",tot);
+}
+}
