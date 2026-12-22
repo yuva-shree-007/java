@@ -1,0 +1,158 @@
+The Emergency Rescue Mission
+
+Difficulty: Very Hard
+
+Problem Statement
+
+A disaster management team led by Captain William is attempting to deliver an emergency supply
+package to an isolated location. A specially designed launcher positioned on an elevated platform
+launches the package with a known initial velocity and at a specified angle above the horizontal
+ground.
+
+The navigation officer, Aishwarya, must predict the package&#39;s movement before initiating the
+launch. She needs to determine the maximum height reached by the package above ground level,
+the total duration for which it remains in the air, and the horizontal distance travelled before
+touching the ground.
+
+Given the initial velocity, launch angle, and platform height, calculate the required values. Assume
+that air resistance is negligible and gravitational acceleration is constant at 9.8 m/s².
+
+Initial velocity20 m/s
+
+Launch angle45°
+
+Platform height10 m
+
+Maximum height
+
+20.20 m
+
+Flight time
+
+3.47 s
+
+Range
+
+49.12 m
+
+Sample Input 1
+
+20 45 0
+
+Sample Output 1
+
+Maximum Height: 10.20
+
+Flight Time: 2.89
+
+Horizontal Distance: 40.82
+
+import java.util.Scanner;
+
+public class Main {
+public static void main(String[] args) {
+
+Scanner sc = new Scanner(System.in);
+
+double u = sc.nextDouble();
+double angle = sc.nextDouble();
+double h = sc.nextDouble();
+
+double g = 9.8;
+
+double rad = Math.toRadians(angle);
+
+double vx = u * Math.cos(rad);
+double vy = u * Math.sin(rad);
+
+double height = h + (vy * vy) / (2 * g);
+
+double time = (vy + Math.sqrt(vy * vy + 2 * g * h)) / g;
+
+double range = vx * time;
+
+System.out.printf(&quot;Maximum Height: %.2f%n&quot;, height);
+System.out.printf(&quot;Flight Time: %.2f%n&quot;, time);
+System.out.printf(&quot;Horizontal Distance: %.2f%n&quot;, range);
+}
+}
+
+o me
+
+The Warehouse Weight Inspection
+
+Concepts: Array recursion and conditional statements.
+
+Problem Statement
+
+A logistics company stores packages of different weights inside a warehouse. Before loading the
+packages into a delivery vehicle, the company must identify the packages that exceed the vehicle&#39;s
+permitted individual package weight.
+
+The inspection system examines packages one at a time and moves to the next package after
+completing each inspection. The warehouse manager, Divya, wants to determine both the number
+of overweight packages and their combined weight.
+
+Write a Java program to perform the inspection using recursion.
+
+Input Format
+
+The first line contains an integer N representing the number of packages.
+
+The second line contains N space-separated integers representing package weights.
+
+The third line contains an integer W representing the permitted weight limit.
+
+Output Format
+
+The first line contains the number of overweight packages.
+
+The second line contains their combined weight.
+
+Sample Input 1
+
+5
+10 25 30 15 40
+20
+
+import java.util.Scanner;
+
+public class Main {
+
+static int count = 0;
+static int sum = 0;
+
+static void inspect(int arr[], int i, int w) {
+
+if (i == arr.length) {
+return;
+}
+
+if (arr[i] &gt; w) {
+count++;
+sum += arr[i];
+}
+
+inspect(arr, i + 1, w);
+}
+
+public static void main(String[] args) {
+
+Scanner sc = new Scanner(System.in);
+
+int n = sc.nextInt();
+
+int arr[] = new int[n];
+
+for (int i = 0; i &lt; n; i++) {
+arr[i] = sc.nextInt();
+}
+
+int w = sc.nextInt();
+
+inspect(arr, 0, w);
+
+System.out.println(count);
+System.out.println(sum);
+}
+}
