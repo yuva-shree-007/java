@@ -1,7 +1,9 @@
 
- Smart Parking Revenue System
-
-java
+A shopping mall managed by Mr. Anthony introduces an automated parking system to calculate parking charges based on the duration for which vehicles occupy parking spaces.
+The system records the parking duration of every vehicle in hours. During a monthly financial review, the accounts manager, Shalini, decides to classify vehicles into three different categories based on their parking duration.
+Vehicles parked for up to two hours are charged ₹30. Vehicles parked for more than two hours but not exceeding five hours are charged ₹50. Vehicles parked for more than five hours are charged ₹100.
+Given the parking duration of every vehicle, write a Java program to determine how many vehicles belong to each category and the total revenue generated.
+asnwer:
 import java.util.*;
 
 class Main {
@@ -31,9 +33,11 @@ class Main {
     }
 }
 
- 2.Digital Library – Remove Duplicate Characters
-
-java
+An international digital library maintained by Professor Isabella stores thousands of electronic documents. Every document is assigned a textual identification code containing lowercase English letters.
+During a database migration, the technical assistant, Vishal, discovers that some identification codes contain unnecessary repeated characters.
+The library introduces a new identification mechanism in which every character must appear only once. Whenever a character occurs multiple times, only its first occurrence must be preserved, while all subsequent occurrences must be removed.
+The relative order of the preserved characters must remain unchanged because their arrangement represents the document’s original classification. Given the original identification code, generate the modified code and the number of removed characters.
+asnwer:
 import java.util.*;
 
 class Main {
@@ -60,10 +64,11 @@ class Main {
     }
 }
  
-
-
- 5. Emergency Resource Distribution Challenge
-java
+An international digital library maintained by Professor Isabella stores thousands of electronic documents. Every document is assigned a textual identification code containing lowercase English letters.
+During a database migration, the technical assistant, Vishal, discovers that some identification codes contain unnecessary repeated characters.
+The library introduces a new identification mechanism in which every character must appear only once. Whenever a character occurs multiple times, only its first occurrence must be preserved, while all subsequent occurrences must be removed.
+The relative order of the preserved characters must remain unchanged because their arrangement represents the document’s original classification. Given the original identification code, generate the modified code and the number of removed characters.
+asnwer:
 import java.util.*;
 
 class Main {
