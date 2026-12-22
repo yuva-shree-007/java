@@ -1,0 +1,114 @@
+
+ Smart Parking Revenue System
+
+java
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int a = 0, b = 0, c = 0, revenue = 0;
+
+        for (int i = 0; i < n; i++) {
+            int h = sc.nextInt();
+
+            if (h <= 2) {
+                a++;
+                revenue += 30;
+            } else if (h <= 5) {
+                b++;
+                revenue += 50;
+            } else {
+                c++;
+                revenue += 100;
+            }
+        }
+
+        System.out.println(a + " " + b + " " + c);
+        System.out.println(revenue);
+    }
+}
+
+ 2.Digital Library – Remove Duplicate Characters
+
+java
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        String s = sc.next();
+        boolean[] seen = new boolean[26];
+
+        StringBuilder result = new StringBuilder();
+        int removed = 0;
+
+        for (char ch : s.toCharArray()) {
+            if (!seen[ch - 'a']) {
+                seen[ch - 'a'] = true;
+                result.append(ch);
+            } else {
+                removed++;
+            }
+        }
+
+        System.out.println(result);
+        System.out.println(removed);
+    }
+}
+ 
+
+
+ 5. Emergency Resource Distribution Challenge
+java
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        HashMap<Long, Integer> map = new HashMap<>();
+        map.put(0L, -1);
+
+        long sum = 0;
+        int maxLen = 0;
+        int start = -1, end = -1;
+
+        for (int i = 0; i < n; i++) {
+            sum += arr[i];
+
+            if (map.containsKey(sum)) {
+                int s = map.get(sum) + 1;
+                int len = i - map.get(sum);
+
+                if (len > maxLen ||
+                   (len == maxLen && s < start)) {
+                    maxLen = len;
+                    start = s;
+                    end = i;
+                }
+            } else {
+                map.put(sum, i);
+            }
+        }
+
+        System.out.println(maxLen);
+
+        if (maxLen == 0) {
+            System.out.println("-1 -1");
+        } else {
+            System.out.println(start + " " + end);
+        }
+    }
+}
+```
