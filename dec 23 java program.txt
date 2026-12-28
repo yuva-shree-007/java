@@ -1,0 +1,677 @@
+constructor overloading:
+
+import java.util.*;
+class Bank {
+    int bal;
+    public Bank(){
+        bal=0;
+    }
+    public Bank(int n){
+        bal=n;
+    }
+    public void print(){
+        System.out.println("Balance:"+bal);
+    }
+    public static void main(String[] args) {
+       Scanner sc=new Scanner(System.in);
+        int ch = sc.nextInt();
+        if(ch==1){
+            bank b1= new Bank();
+            b1.print();
+        }
+        if(ch==2){
+            b=sc.nextInt();
+            Bank b2=new Bank(b);
+            b2.print();
+        }
+    }
+}
+
+An international courier company managed by Christopher provides three different delivery services to its customers. Some customers prefer regular delivery, while others require faster transportation or additional insurance protection for valuable packages.
+
+The company charges ₹40 per kilogram for every package. Express delivery requires an additional charge of ₹100. Customers selecting insured delivery must pay an additional insurance charge equal to 2% of the declared package value.
+
+The booking system must support three different ways of registering a package depending on the information provided by the customer.
+
+When only the package identification number and weight are provided, regular delivery is automatically selected. When an express delivery option is provided, the corresponding delivery charge must be included. When the declared package value is also provided, the insurance charge must be calculated in addition to any applicable express delivery charge.
+
+Write a Java program that creates courier booking objects using different constructors and calculates their final transportation charges.
+
+Class and Method Requirements
+
+Define a class named CourierBooking containing:
+
+Instance variables:
+
+int packageId
+
+double weight
+
+boolean expressDelivery
+
+double declaredValue
+
+Overloaded constructors:
+
+CourierBooking(int packageId, double weight)
+
+CourierBooking(int packageId, double weight, boolean expressDelivery)
+
+CourierBooking(int packageId, double weight, boolean expressDelivery, double declaredValue)
+
+Methods:
+
+double calculateCharge() – Calculates the total delivery charge.
+void displayBooking() – Displays the package ID and final charge.
+Use the this keyword to initialize instance variables.
+
+Input Format
+
+The first line contains an integer T representing the booking type.
+T = 1: Regular booking.
+T = 2: Booking with a delivery preference.
+T = 3: Booking with a delivery preference and insurance.
+For T = 1, the second line contains the package ID and weight.
+For T = 2, the second line contains the package ID, weight and express delivery option.
+For T = 3, the second line contains the package ID, weight, express delivery option and declared package value.
+The express delivery option is represented by 1 for express delivery and 0 for regular delivery.
+
+Output Format
+
+The first line contains the package ID.
+The second line contains the total delivery charge rounded to two decimal places.
+
+Sample Input 1:
+1
+101 5
+
+answer:
+
+import java.util.*;
+class CourierBooking{
+    int id=0,exp=0;
+    double wei=0,val=0;
+     CourierBooking(int id,double wei){
+        this.id=id;
+        this.wei=wei;
+         }
+     CourierBooking(int id,double wei,int exp){
+        this.id=id;
+        this.wei=wei;
+        this.exp=exp;
+    }
+     CourierBooking(int id,double wei,int exp,double val){
+         this.id=id;
+        this.wei=wei;
+        this.exp=exp;
+        this.val=val;
+    }
+    public double calculate(){
+        double res=0;
+        res=wei*40;
+        if(exp==1)
+            res=res+100;
+        if(val!=0)
+            res=res+(val*2)/100;
+        return res;
+    }
+    public void print(){
+        System.out.print(id+" ");
+        System.out.printf("%.2f",calculate());
+    }
+
+public static void main(String[]args){
+    Scanner sc =new Scanner(System.in);
+    int ch = sc.nextInt();
+    switch(ch){
+        case 1:
+            int id1 = sc.nextInt();
+            double w1=sc.nextDouble();
+            CourierBooking cb1 =new CourierBooking(id1,w1);
+            cb1.print();
+            break;
+        case 2:
+             int id2 = sc.nextInt();
+            double w2=sc.nextDouble();
+            int exp2=sc.nextInt();
+            CourierBooking cb2 =new CourierBooking(id2,w2,exp2);
+            cb2.print();
+            break;
+        case 3:
+             int id3 = sc.nextInt();
+            double w3=sc.nextDouble();
+            int exp3=sc.nextInt();
+            double val3=sc.nextDouble();
+            CourierBooking cb3 =new CourierBooking(id3,w3,exp3,val3);
+            cb3.print();
+            break;
+    }
+    
+}
+}   
+
+single inheritance:
+ import java.util.*;
+class Main{
+    public static void main(String[]args){
+        Rectangle r1=new Rectangle(14,10,20);
+        r1.get(14);
+        r1.area();
+        r1.draw(10,20);
+        r1.display();
+        
+    }
+}
+public class Circle{
+    int rad=0;
+    public void get(int r){
+        rad=r;
+    }
+public void area(){
+    System.out.println(3.14*rad*rad);
+}}
+public class Rectangle extends Circle{
+    int len,br;
+    public void draw(int l,int b){
+        len=l;
+        br=b;
+    }
+    public void display(){
+        System.out.println(len*br);
+    }
+}
+
+
+super keyword:
+
+import java.util.*;
+class Main{
+    public static void main(String[]args){
+        Rectangle r1=new Rectangle(14,10,20);
+            r1.area();
+             r1.display();
+         }
+}
+public class Circle{
+    int rad=0;
+    public Circle(int r){
+        rad=r;
+    }
+public void area(){
+    System.out.println(3.14*rad*rad);
+}}
+public class Rectangle extends Circle{
+    int len,br;
+    public Rectangle( int r,int l,int b){
+        super(r);
+        len=l;
+        br=b;
+    }
+    public void display(){
+        System.out.println(len*br);
+    }
+}
+
+method overriding:
+
+import java.util.*;
+class Main{
+    public static void main(String[]args){
+        Rectangle r1=new Rectangle(14,10,20);
+         r1.print();   
+    }
+}
+public class Circle{
+    int rad=0;
+    public Circle(int r){
+        rad=r;
+    }
+public void print(){
+    System.out.println(3.14*rad*rad);
+}}
+public class Rectangle extends Circle{
+    int len,br;
+    public Rectangle( int r,int l,int b){
+        super(r);
+        len=l;
+        br=b;
+    }
+    public void print(){
+        super.print();
+        System.out.println(len*br);
+    }
+}
+
+final keytword:
+import java.util.*;
+class Main
+{
+public static void main(String arg[])
+{
+Rect r1=new Rect(14,10,20);
+r1.print();
+}
+}
+public final class Circle
+{
+int rad=0;
+public Circle(int r)
+{
+rad=r;
+}
+public void print()
+{
+System.out.println(3.14*rad*rad);
+}
+}
+public class Rect extends Circle
+{
+int len,br;
+public Rect(int r,int l,int b)
+{
+super(r);
+len=l;
+br=b;
+}
+public void print()
+{
+super.print();
+System.out.println(len*br);
+}
+}
+
+output:
+ERROR!
+Main.java:22: error: cannot inherit from final Circle
+public class Rect extends Circle
+                          ^
+1 error
+error: compilation failed
+
+A multinational organization managed by Mr. Alexander maintains a digital record of its employees containing their identification numbers, names and basic salaries.
+
+The organization recently introduces a transportation allowance for employees who travel long distances to reach their workplace. The human resources manager, Harini, decides to extend the existing employee management system instead of developing an entirely new system.
+
+Employees travelling up to 10 kilometres receive an allowance equal to 5% of their basic salary. Employees travelling more than 10 kilometres but not exceeding 30 kilometres receive 10%, while employees travelling more than 30 kilometres receive 15%.
+
+The extended employee record must reuse the existing employee information and include the travelling distance and transportation allowance calculation.
+
+Write a Java program to calculate the final salary of an employee using inheritance.
+
+Class and Method Requirements
+Parent class: Employee
+
+Instance variables:
+
+int employeeId
+
+String employeeName
+
+double basicSalary
+
+Constructor:
+
+- Employee(int id, String name, double salary)
+
+Method:
+
+- void displayEmployee()
+
+Child class: TransportEmployee extends Employee
+
+Instance variable:
+
+- int distance
+
+Constructor:
+
+- TransportEmployee(int id, String name, double salary, int distance)
+
+Methods:
+
+double calculateAllowance()
+
+double calculateFinalSalary()
+
+void displaySalaryDetails()
+
+Use the super keyword to invoke the parent class constructor.
+
+Employee
+
+employeeId, employeeName
+
+basicSalary
+
+displayEmployee()
+
+extends
+
+TransportEmployee
+
+distance
+
+calculateAllowance()
+
+calculateFinalSalary()
+
+displaySalaryDetails()
+
+answer:
+import java.util.*;
+class Employeee{
+    public static void main(String[]args){
+        Scanner sc = new Scanner(System.in);
+        int id = sc.nextInt();
+        String name = sc.next();
+        double salary = sc.nextDouble();
+        int distance = sc.nextInt();
+     TransportEmployee te = new TransportEmployee(id,name,salary,distance);
+        te.displayEmployee();
+        te.calculateAllowance();
+        //te.displayEmployee();
+te.displaySalaryDetails();
+}}
+ class Employee{
+    int EmployeeId;
+    String EmployeeName;
+    double basicSalary;
+    public Employee(int id, String name, double salary){
+       EmployeeId = id;
+       EmployeeName = name;
+       basicSalary = salary;
+    }
+public void displayEmployee(){
+    System.out.println(EmployeeId+" "+EmployeeName);
+}}
+ class TransportEmployee extends Employee{
+     int distance,Empdistance;
+    TransportEmployee(int id, String name, double salary, int distance){
+        super(id,name,salary);
+       
+        Empdistance=distance;
+    }
+    double calculateAllowance(){
+        double Allowance;
+        if(Empdistance<=10)
+            Allowance=basicSalary*0.05;
+            else if(Empdistance<=30)
+            Allowance=basicSalary*0.10;
+       else
+            Allowance=basicSalary*0.15;
+        return Allowance;
+    }
+    double calculateFinalSalary(){
+        double finalsalary=basicSalary+calculateAllowance();
+        return finalsalary;
+    }
+    void displaySalaryDetails(){
+          System.out.printf("%.2f%n", calculateAllowance());
+    System.out.printf("%.2f%n", calculateFinalSalary());
+    }
+}
+
+Problem Statement
+An international educational institution introduces a professional certification programme for students completing both academic and technical training.
+
+The institution already maintains a basic student information system containing registration numbers and student names. A separate academic module maintains the marks obtained by each student in three subjects.
+
+The certification department wants to extend these existing modules to determine whether a student qualifies for professional certification.
+
+A student qualifies for a Gold certificate if the average mark is at least 85, a Silver certificate if the average is at least 70, and a Bronze certificate if the average is at least 50.
+
+However, a student who scores below 40 in any individual subject is not eligible for certification, irrespective of the average mark.
+
+Write a Java program to integrate student information, academic performance and certification eligibility using a three-level inheritance structure.
+
+Class and Method Requirements
+Class 1: Student
+
+Variables:
+
+int registerNumber
+
+String studentName
+
+Method:
+
+- void displayStudent()
+
+Class 2: AcademicRecord extends Student
+
+Variables:
+
+int mark1
+
+int mark2
+
+int mark3
+
+Methods:
+
+int calculateTotal()
+
+double calculateAverage()
+
+Class 3: Certification extends AcademicRecord
+
+Methods:
+
+String determineCertificate()
+
+void displayResult()
+
+Every class must contain an appropriate parameterized constructor.
+
+Student
+
+Personal information
+
+AcademicRecord
+
+Marks, total and average
+
+Certification
+
+Eligibility and final certificate
+
+Input Format
+The first line contains the registration number.
+
+The second line contains the student name.
+
+The third line contains three space-separated subject marks.
+
+Output Format
+The first line contains the registration number and student name.
+
+The second line contains the total marks.
+
+The third line contains the average rounded to two decimal places.
+
+The fourth line contains Gold, Silver, Bronze or Not Eligible.
+
+Sample Input 1:
+
+101
+Sophia
+90 85 95
+
+Sample Output 1:
+
+101 Sophia
+270
+90.00
+Gold
+
+Sample Input 2:
+
+102
+Kavin
+70 75 80
+
+Sample Output 2:
+
+102 Kavin
+225
+75.00
+Silver
+
+Sample Input 3:
+
+103
+Daniel
+50 60 55
+
+Sample Output 3:
+
+103 Daniel
+165
+55.00
+Bronze
+
+Sample Input 4:
+
+104
+Priyanka
+100 100 30
+
+Sample Output 4:
+
+104 Priyanka
+230
+76.67
+Not Eligible
+
+Sample Input 5:
+
+105
+Thomas
+40 40 40
+
+Sample Output 5:
+
+105 Thomas
+120
+40.00
+Not Eligible
+
+Sample Input 6:
+
+106
+Ananya
+85 85 85
+
+Sample Output 6:
+
+106 Ananya
+255
+85.00
+Gold
+
+answer:
+import java.util.*;
+class Main
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        int registerNumber = sc.nextInt();
+        String studentName = sc.next();
+
+        int mark1 = sc.nextInt();
+        int mark2 = sc.nextInt();
+        int mark3 = sc.nextInt();
+
+        Certification obj = new Certification(registerNumber, studentName, mark1, mark2, mark3);
+
+        obj.displayResult();
+    }
+}
+
+class Student
+{
+    int registerNumber;
+    String studentName;
+
+    Student(int registerNumber, String studentName)
+    {
+        this.registerNumber = registerNumber;
+        this.studentName = studentName;
+    }
+
+    void displayStudent()
+    {
+        System.out.println(registerNumber + " " + studentName);
+    }
+}
+
+class AcademicRecord extends Student
+{
+    int mark1, mark2, mark3;
+
+    AcademicRecord(int registerNumber, String studentName, int mark1, int mark2, int mark3)
+    {
+        super(registerNumber, studentName);
+
+        this.mark1 = mark1;
+        this.mark2 = mark2;
+        this.mark3 = mark3;
+    }
+
+    int calculateTotal()
+    {
+        return mark1 + mark2 + mark3;
+    }
+
+    double calculateAverage()
+    {
+        return calculateTotal() / 3.0;
+    }
+}
+
+class Certification extends AcademicRecord
+{
+    Certification(int registerNumber, String studentName, int mark1, int mark2, int mark3)
+    {
+        super(registerNumber, studentName, mark1, mark2, mark3);
+    }
+
+    String determineCertificate()
+    {
+        double avg = calculateAverage();
+
+        if(mark1 < 40 || mark2 < 40 || mark3 < 40)
+        {
+            return "Not Eligible";
+        }
+        else if(avg >= 85)
+        {
+            return "Gold";
+        }
+        else if(avg >= 70)
+        {
+            return "Silver";
+        }
+        else if(avg >= 50)
+        {
+            return "Bronze";
+        }
+        else
+        {
+            return "Not Eligible";
+        }
+    }
+
+    void displayResult()
+    {
+        displayStudent();
+
+        System.out.println(calculateTotal());
+
+        System.out.printf("%.2f%n", calculateAverage());
+
+        System.out.println(determineCertificate());
+    }
+}
