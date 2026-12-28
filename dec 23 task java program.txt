@@ -1,0 +1,792 @@
+The Secure Digital Wallet Transaction Network
+
+Difficulty: Advanced
+
+Concepts: Encapsulation, private variables, getters, constructors, object interaction, passing objects as arguments and methods returning boolean values.
+
+Problem Statement
+
+A financial technology organization managed by Sebastian introduces a secure digital wallet platform that allows registered customers to store and transfer money electronically.
+
+Every customer receives a unique wallet identification number and an initial wallet balance. The platform allows customers to deposit money, withdraw money and transfer money directly to another registered customer.
+
+The security engineer, Aishwarya, identifies an important requirement: no external component should be allowed to modify a customer's wallet balance directly. Every financial operation must be processed through controlled methods belonging to the wallet object.
+
+A deposit is successful only when the deposited amount is positive. A withdrawal is successful only when the requested amount is positive and the wallet contains sufficient funds.
+
+During a transfer, the source wallet must have sufficient funds, the transfer amount must be positive, and the source and destination wallets must be different.
+
+Whenever a transaction fails, all wallet balances must remain unchanged.
+
+The organization also wants to identify the total number of successful and failed transactions processed by the system.
+
+Given the initial wallet information and a sequence of transactions, write a Java program to simulate the secure digital wallet platform.
+
+Class and Method Requirements
+
+Define a class named DigitalWallet.
+
+Private instance variables:
+
+int walletId
+
+String ownerName
+
+long balance
+
+Private static variables:
+
+int successfulTransactions
+
+int failedTransactions
+
+Constructor:
+
+- DigitalWallet(int walletId, String ownerName, long balance)
+
+Getter methods:
+
+int getWalletId()
+
+String getOwnerName()
+
+long getBalance()
+
+Transaction methods:
+
+boolean deposit(long amount) – Adds money to the wallet if the amount is valid.
+
+boolean withdraw(long amount) – Removes money if the amount is valid and sufficient funds exist.
+
+boolean transfer(DigitalWallet receiver, long amount) – Transfers money from the current wallet to the receiver's wallet.
+
+Additional methods:
+
+void displayWallet() – Displays the wallet ID, owner name and available balance.
+
+static void displayTransactionSummary() – Displays the number of successful and failed transactions.
+
+Every requested transaction must update the transaction statistics exactly once, including transfers.
+
+Object Interaction Illustration
+
+One wallet object is passed as an argument to the transaction method of another wallet object.
+
+Input Format
+
+The first line contains two integers N and Q representing the number of wallets and the number of transactions.
+
+The next N lines contain the wallet ID, owner name and initial balance.
+
+The next Q lines contain transaction information in one of the following formats:
+
+Transaction
+
+	
+
+Input format
+
+Deposit
+D WalletId Amount
+Withdrawal
+W WalletId Amount
+Transfer
+T SourceId DestinationId Amount
+All wallet IDs appearing in transactions are guaranteed to exist.
+
+Output Format
+
+For each transaction, print Success or Failed on a separate line.
+
+After processing all transactions, print the wallet ID, owner name and final balance of every wallet in the original input order.
+
+The last line contains two space-separated integers representing the number of successful and failed transactions, respectively.
+
+Sample Input 1:
+
+2 3
+101 Arun 1000
+102 Meera 500
+D 101 200
+W 102 100
+T 101 102 300
+
+Sample Output 1:
+
+Success
+Success
+Success
+101 Arun 900
+102 Meera 700
+3 0
+
+Sample Input 2:
+
+2 3
+201 John 500
+202 David 100
+W 201 600
+T 202 201 200
+D 201 100
+
+Sample Output 2:
+
+Failed
+Failed
+Success
+201 John 600
+202 David 100
+1 2
+
+Sample Input 3:
+
+1 3
+301 Priya 1000
+D 301 -100
+W 301 0
+T 301 301 500
+
+Sample Output 3:
+
+Failed
+Failed
+Failed
+301 Priya 1000
+0 3
+
+Sample Input 4:
+
+3 4
+101 Kevin 1000
+102 Sophia 2000
+103 Rahul 3000
+T 101 102 1000
+T 102 103 500
+W 103 1000
+D 101 200
+
+
+answer:
+
+
+import java.util.*;
+
+class DigitalWallet {
+    private int walletId;
+    private String ownerName;
+    private long balance;
+
+    static int success = 0, fail = 0;
+
+    DigitalWallet(int id, String name, long bal) {
+        walletId = id;
+        ownerName = name;
+        balance = bal;
+    }
+
+    int getWalletId() {
+        return walletId;
+    }
+
+    String getOwnerName() {
+        return ownerName;
+    }
+
+    long getBalance() {
+        return balance;
+    }
+
+    boolean deposit(long amount) {
+        if (amount > 0) {
+            balance += amount;
+            success++;
+            return true;
+        }
+        fail++;
+        return false;
+    }
+
+    boolean withdraw(long amount) {
+        if (amount > 0 && balance >= amount) {
+            balance -= amount;
+            success++;
+            return true;
+        }
+        fail++;
+        return false;
+    }
+
+    boolean transfer(DigitalWallet w, long amount) {
+        if (w != this && amount > 0 && balance >= amount) {
+            balance -= amount;
+            w.balance += amount;
+            success++;
+            return true;
+        }
+        fail++;
+        return false;
+    }
+
+    void displayWallet() {
+        System.out.println(walletId + " " + ownerName + " " + balance);
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int q = sc.nextInt();
+
+        HashMap<Integer, DigitalWallet> map = new HashMap<>();
+        DigitalWallet arr[] = new DigitalWallet[n];
+
+        for (int i = 0; i < n; i++) {
+            int id = sc.nextInt();
+            String name = sc.next();
+            long bal = sc.nextLong();
+
+            arr[i] = new DigitalWallet(id, name, bal);
+            map.put(id, arr[i]);
+        }
+
+        for (int i = 0; i < q; i++) {
+            String type = sc.next();
+            boolean result = false;
+
+            if (type.equals("D")) {
+                int id = sc.nextInt();
+                long amount = sc.nextLong();
+                result = map.get(id).deposit(amount);
+            }
+            else if (type.equals("W")) {
+                int id = sc.nextInt();
+                long amount = sc.nextLong();
+                result = map.get(id).withdraw(amount);
+            }
+            else if (type.equals("T")) {
+                int id1 = sc.nextInt();
+                int id2 = sc.nextInt();
+                long amount = sc.nextLong();
+                result = map.get(id1).transfer(map.get(id2), amount);
+            }
+
+            if (result)
+                System.out.println("Success");
+            else
+                System.out.println("Failed");
+        }
+
+        for (int i = 0; i < n; i++) {
+            arr[i].displayWallet();
+        }
+
+        System.out.println(DigitalWallet.success + " " + DigitalWallet.fail);
+    }
+}
+
+
+Problem Statement
+
+An international hotel managed by Christopher provides three categories of accommodation to its customers.
+
+Standard rooms cost ₹1500 per night, deluxe rooms cost ₹2500 per night, and luxury suites cost ₹5000 per night.
+
+The hotel introduces different discount policies for long-duration reservations. Standard rooms receive a 10% discount when booked for at least five nights. Deluxe rooms receive a 15% discount when booked for at least four nights, while luxury suites receive a 20% discount when booked for at least three nights.
+
+The software development team wants to process every reservation through a common room reference. However, the final billing behaviour must depend on the actual room category selected by the customer.
+
+Given the room category and number of nights, calculate the original charge, discount and final payable amount.
+
+Class and Method Requirements
+
+Parent class: HotelRoom
+
+Variable:
+
+- int nights
+
+Methods:
+
+double calculateRoomCharge()
+
+double calculateDiscount()
+
+double calculateFinalAmount()
+
+The base implementations of the first two methods may return zero.
+
+Child classes:
+
+StandardRoom extends HotelRoom
+
+DeluxeRoom extends HotelRoom
+
+LuxurySuite extends HotelRoom
+
+Each child class must override:
+
+double calculateRoomCharge()
+
+double calculateDiscount()
+
+Use a parent class reference to invoke the methods of the selected child object.
+
+HotelRoom reference
+
+calculateFinalAmount()
+
+StandardRoom
+
+₹1,500
+
+10% ≥ 5 nights
+
+DeluxeRoom
+
+₹2,500
+
+15% ≥ 4 nights
+
+LuxurySuite
+
+₹5,000
+
+20% ≥ 3 nights
+
+The actual object determines which overridden method executes at runtime.
+
+Input Format
+
+The first line contains the room category.
+
+1 – Standard room
+
+2 – Deluxe room
+
+3 – Luxury suite
+
+The second line contains the number of nights.
+
+Output Format
+
+The first line contains the original room charge.
+
+The second line contains the discount amount.
+
+The third line contains the final payable amount.
+
+Display all monetary values rounded to two decimal places.
+
+Sample Input 1:
+
+1
+3
+
+Sample Output 1:
+
+4500.00
+0.00
+4500.00
+
+Sample Input 2:
+
+1
+5
+
+Sample Output 2:
+
+7500.00
+750.00
+6750.00
+
+Sample Input 3:
+
+2
+4
+
+Sample Output 3:
+
+10000.00
+1500.00
+8500.00
+
+Sample Input 4:
+
+2
+3
+
+Sample Output 4:
+
+7500.00
+0.00
+7500.00
+
+Sample Input 5:
+
+3
+3
+
+Sample Output 5:
+
+15000.00
+3000.00
+12000.00
+
+Sample Input 6:
+
+3
+2
+
+Sample Output 6:
+
+10000.00
+0.00
+10000.00
+
+
+import java.util.*;
+
+class HotelRoom {
+    int nights;
+
+    HotelRoom(int n) {
+        nights = n;
+    }
+
+    double calculateRoomCharge() {
+        return 0;
+    }
+
+    double calculateDiscount() {
+        return 0;
+    }
+
+    double calculateFinalAmount() {
+        return calculateRoomCharge() - calculateDiscount();
+    }
+}
+
+class StandardRoom extends HotelRoom {
+    StandardRoom(int n) {
+        super(n);
+    }
+
+    @Override
+    double calculateRoomCharge() {
+        return nights * 1500;
+    }
+
+    @Override
+    double calculateDiscount() {
+        if (nights >= 5)
+            return calculateRoomCharge() * 0.10;
+        return 0;
+    }
+}
+
+class DeluxeRoom extends HotelRoom {
+    DeluxeRoom(int n) {
+        super(n);
+    }
+
+    @Override
+    double calculateRoomCharge() {
+        return nights * 2500;
+    }
+
+    @Override
+    double calculateDiscount() {
+        if (nights >= 4)
+            return calculateRoomCharge() * 0.15;
+        return 0;
+    }
+}
+
+class LuxurySuite extends HotelRoom {
+    LuxurySuite(int n) {
+        super(n);
+    }
+
+    @Override
+    double calculateRoomCharge() {
+        return nights * 5000;
+    }
+
+    @Override
+    double calculateDiscount() {
+        if (nights >= 3)
+            return calculateRoomCharge() * 0.20;
+        return 0;
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int type = sc.nextInt();
+        int n = sc.nextInt();
+
+        HotelRoom room;
+
+        if (type == 1)
+            room = new StandardRoom(n);
+        else if (type == 2)
+            room = new DeluxeRoom(n);
+        else
+            room = new LuxurySuite(n);
+
+        System.out.printf("%.2f%n", room.calculateRoomCharge());
+        System.out.printf("%.2f%n", room.calculateDiscount());
+        System.out.printf("%.2f%n", room.calculateFinalAmount());
+    }
+}
+
+Problem Statement
+
+A renewable energy research organization managed by Professor Nicholas operates solar, wind and hydroelectric power generation facilities.
+
+Although every facility produces electrical energy, the method used to estimate its daily production depends on its energy source.
+
+The research organization wants to establish a common structure for all power generation facilities. Every facility must provide its own energy generation calculation while sharing a common revenue calculation mechanism.
+
+The following simplified estimation models are used for the research simulation:
+
+Energy source
+Daily energy generation
+Solar
+Number of panels × Power per panel in kW × Sunlight hours
+Wind
+Number of turbines × Power per turbine in kW × Operating hours × 0.40
+Hydro
+Water flow × Height × 9.81 × 0.85 × Operating hours
+The generated energy is sold at ₹6 per kWh.
+Given the details of a power generation facility, calculate its estimated daily energy production and revenue.
+
+Class and Method Requirements
+
+Abstract class: PowerPlant
+
+Variable:
+
+- String plantName
+
+Abstract method:
+
+- abstract double calculateEnergy()
+
+Concrete methods:
+
+double calculateRevenue()
+
+void displayReport()
+
+Concrete child classes:
+
+SolarPlant
+
+WindPlant
+
+HydroPlant
+
+Each child class must extend PowerPlant and implement calculateEnergy().
+
+Input Format
+
+The first line contains the plant category.
+
+1 – Solar
+
+2 – Wind
+
+3 – Hydro
+
+The second line contains the plant name.
+
+The third line contains three numerical values according to the selected category.
+
+For solar: Number of panels, power per panel and sunlight hours.
+
+For wind: Number of turbines, power per turbine and operating hours.
+
+For hydro: Water flow in cubic metres per second, height in metres and operating hours.
+
+Output Format
+
+The first line contains the plant name.
+
+The second line contains the daily energy generation in kWh.
+
+The third line contains the estimated daily revenue.
+
+Display numerical results rounded to two decimal places.
+
+Sample Input 1:
+
+1
+SunPower
+100 0.5 6
+
+Sample Output 1:
+
+SunPower
+300.00
+1800.00
+
+Sample Input 2:
+
+2
+WindTech
+5 100 10
+
+Sample Output 2:
+
+WindTech
+2000.00
+12000.00
+
+Sample Input 3:
+
+3
+HydroMax
+2 10 5
+
+Sample Output 3:
+
+HydroMax
+833.85
+5003.10
+
+Sample Input 4:
+
+1
+SolarOne
+50 0.4 8
+
+Sample Output 4:
+
+SolarOne
+160.00
+960.00
+
+Sample Input 5:
+
+2
+WindOne
+2 50 5
+
+Sample Output 5:
+
+WindOne
+200.00
+1200.00
+
+Sample Input 6:
+
+3
+RiverPower
+1 20 2
+
+Sample Output 6:
+
+RiverPower
+333.54
+2001.24
+
+answer:
+
+import java.util.*;
+
+abstract class PowerPlant {
+    String name;
+
+    PowerPlant(String name) {
+        this.name = name;
+    }
+
+    abstract double calculateEnergy();
+
+    double calculateRevenue() {
+        return calculateEnergy() * 6;
+    }
+
+    void displayReport() {
+        System.out.println(name);
+        System.out.printf("%.2f%n", calculateEnergy());
+        System.out.printf("%.2f%n", calculateRevenue());
+    }
+}
+
+class SolarPlant extends PowerPlant {
+    double a, b, c;
+
+    SolarPlant(String name, double a, double b, double c) {
+        super(name);
+        this.a = a;
+        this.b = b;
+        this.c = c;
+    }
+
+    @Override
+    double calculateEnergy() {
+        return a * b * c;
+    }
+}
+
+class WindPlant extends PowerPlant {
+    double a, b, c;
+
+    WindPlant(String name, double a, double b, double c) {
+        super(name);
+        this.a = a;
+        this.b = b;
+        this.c = c;
+    }
+
+    @Override
+    double calculateEnergy() {
+        return a * b * c * 0.40;
+    }
+}
+
+class HydroPlant extends PowerPlant {
+    double a, b, c;
+
+    HydroPlant(String name, double a, double b, double c) {
+        super(name);
+        this.a = a;
+        this.b = b;
+        this.c = c;
+    }
+
+    @Override
+    double calculateEnergy() {
+        return a * b * 9.81 * 0.85 * c;
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int type = sc.nextInt();
+        String name = sc.next();
+
+        double a = sc.nextDouble();
+        double b = sc.nextDouble();
+        double c = sc.nextDouble();
+
+        PowerPlant p;
+
+        if (type == 1)
+            p = new SolarPlant(name, a, b, c);
+        else if (type == 2)
+            p = new WindPlant(name, a, b, c);
+        else
+            p = new HydroPlant(name, a, b, c);
+
+        p.displayReport();
+    }
+}
