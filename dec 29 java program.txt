@@ -1,0 +1,78 @@
+1.primitive number into number object:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        int a=5;
+        String s1="15";
+        Integer a1= new Integer();
+        Integer a2 = new Integer();
+        System.out.println(a2+""+a1);
+    }
+}
+
+2.object number into primitive number:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Integer a=5;
+        String s1="15";
+        int a1=a.intValue();
+        System.out.println(a1);
+    }
+}
+
+3.primitive number to String object:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+       double d=100.5;
+        String s1=Double.toString(d);
+        System.out.println(s1.getClass().getSimpleName());
+    }
+}
+
+4. object to primitive:
+class Sample{
+public static void main(String[]args){
+int a=Integer.parseInt(arg[0]);
+int b= Integer.parseInt(arg[1]);
+System.out.println((a+b)+"");
+}}
+
+class Main{
+public Static void main(String[]args){
+int n=arg.length;
+int sum=0;
+for(int i=0;i<n;i++)
+sum=sum+Integer.parseInt(arg[i]);
+System.out.println(sum);
+}}
+
+5.String object to number object:
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        String s1="123";
+        Integer i = Integer.valueOf(s1);
+        System.out.println(i);
+    }
+}
+linear Search:
+import java.util.*;
+class Main{
+    public static void main(String[]args){
+        Scanner sc =new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+        int key=sc.nextInt();
+        for(int i=0;i<n;i++){
+            if(key==arr[i]){
+                System.out.println("Found:"+(i+1));
+                System.exit(0);
+            }
+        }
+        System.out.println("Not Found");
+    }
+}
